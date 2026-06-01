@@ -1,0 +1,9 @@
+{
+  "listen_host": "0.0.0.0",
+  "listen_port": 2222,
+  "username": "camera",
+  "password": "change-this-password",
+  "storage_dir": "received",
+  "host_key_path": "host_key.pem",
+  "log_dir": "logs"
+}

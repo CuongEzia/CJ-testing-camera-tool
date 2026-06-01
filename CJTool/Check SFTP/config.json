@@ -1,0 +1,9 @@
+{
+  "listen_host": "192.168.68.143",
+  "listen_port": 22,
+  "username": "admin",
+  "password": "psitest135",
+  "storage_dir": "received",
+  "host_key_path": "host_key.pem",
+  "log_dir": "logs"
+}

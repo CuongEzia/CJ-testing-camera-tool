@@ -1,0 +1,1689 @@
+/* Tokyo Cyberpunk 2077 Theme - Dark & Neon UI */
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('fonts/JetBrainsMono-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('fonts/JetBrainsMono-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('fonts/JetBrainsMono-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* EB Garamond Font - Classical Serif with Vietnamese Support */
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('fonts/EBGaramond-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('fonts/EBGaramond-Italic.woff') format('woff');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('fonts/EBGaramond-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('fonts/EBGaramond-BoldItalic.woff') format('woff');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --cyber-yellow: #fcee0a; /* Signature Cyberpunk Yellow */
+    --cyber-black: #08080c; /* Midnight Cyber-black */
+    --cyber-dark: #101116; /* Translucent Dark Slate */
+    --cyber-light: #181a22; /* Light slate/accent gray */
+    --cyber-gray: #3a3f58; /* Muted slate */
+    
+    --neon-cyan: #00f0ff; /* Neon Cyan */
+    --neon-magenta: #ff0055; /* Hot Magenta */
+    --neon-green: #39ff14; /* Matrix/Laser Green */
+    --neon-yellow-glow: rgba(252, 238, 10, 0.35);
+    --neon-cyan-glow: rgba(0, 240, 255, 0.35);
+    --neon-magenta-glow: rgba(255, 0, 85, 0.35);
+    
+    --border-radius-sm: 0px; /* Cyberpunk is sharp and blocky - no round corners! */
+    --border-radius-md: 0px;
+    
+    --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    --transition-fast: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base body styling with digital scanlines and futuristic grids */
+body {
+    background-color: var(--cyber-black);
+    color: #ffffff;
+    font-family: var(--font-mono) !important;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    
+    /* Interactive digital Grid background */
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        radial-gradient(circle at center, rgba(16, 17, 22, 0.4) 0%, var(--cyber-black) 100%);
+    background-size: 30px 30px, 30px 30px, 100% 100%;
+    background-attachment: fixed;
+}
+
+/* Classic Cyber CRT Scanlines Effect overlay */
+body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+    background-size: 100% 4px;
+    z-index: 99999;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* Background digital cyber blobs */
+.decor-blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -2;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.blob-1 {
+    background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+}
+
+.blob-2 {
+    background: radial-gradient(circle, var(--neon-magenta) 0%, transparent 70%);
+    bottom: -150px;
+    right: -100px;
+}
+
+/* App Container */
+.app-container {
+    width: 100%;
+    max-width: 1300px;
+    padding: 1.5rem 1rem;
+    z-index: 1;
+}
+
+/* Cyberpunk Banner Header */
+.app-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--neon-cyan);
+    padding-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.app-header::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background-color: var(--neon-magenta);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--cyber-yellow);
+    filter: drop-shadow(0 0 8px var(--neon-cyan));
+}
+
+.logo-img {
+    height: 2.8rem;
+    width: auto;
+    object-fit: contain;
+}
+
+body.theme-cyberpunk .logo-img {
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
+}
+
+.app-header h1 {
+    font-family: var(--font-mono) !important;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--cyber-yellow);
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(252, 238, 10, 0.4);
+    border-left: 6px solid var(--neon-magenta);
+    padding-left: 0.75rem;
+}
+
+.header-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem;
+    color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.05);
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.05);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 0%; /* Cyberpunk style: square lights */
+    background-color: var(--cyber-gray);
+}
+
+.status-indicator.online {
+    background-color: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.divider {
+    color: var(--neon-magenta);
+}
+
+.system-time {
+    color: var(--cyber-yellow);
+    font-weight: 700;
+}
+
+/* Layout and general utility overrides */
+.no-wrap-row {
+    flex-wrap: nowrap !important;
+    align-items: flex-end !important;
+}
+
+#submitBtn, #portScanBtn {
+    font-size: 0.76rem !important;
+}
+
+.tab-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Layout Grid */
+.app-grid {
+    display: grid;
+    grid-template-columns: 410px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 1050px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Cyberpunk Cut-Corners Neon Border Box */
+.cyber-border {
+    position: relative;
+    border: 1px solid var(--neon-cyan);
+    background: var(--cyber-dark);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+    /* Futuristic Cyberpunk diagonal cutout styling */
+    clip-path: polygon(
+        0px 0px, 
+        calc(100% - 15px) 0px, 
+        100% 15px, 
+        100% 100%, 
+        15px 100%, 
+        0px calc(100% - 15px)
+    );
+    margin: 2px;
+}
+
+.cyber-border::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    background: var(--neon-cyan);
+    pointer-events: none;
+}
+
+/* Cards */
+.card {
+    padding: 1.5rem;
+}
+
+.card-header-cyber {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    padding-bottom: 0.6rem;
+    position: relative;
+}
+
+.card-header-cyber h2 {
+    font-family: var(--font-mono) !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--cyber-yellow);
+    text-transform: uppercase;
+}
+
+/* Form inputs & high-tech UI controls */
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.flex-1 { flex: 1; }
+.flex-3 { flex: 3; }
+
+.form-group label {
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    min-height: 1.25rem;
+}
+
+.form-group input,
+.form-group select {
+    background: var(--cyber-light);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    padding: 0.75rem 0.9rem;
+    color: #ffffff;
+    font-family: var(--font-mono) !important;
+    font-size: 0.85rem;
+    outline: none;
+    transition: var(--transition-fast);
+    border-radius: 0px;
+    box-shadow: inset 0 0 5px rgba(0, 240, 255, 0.05);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--cyber-yellow);
+    background: var(--cyber-black);
+    box-shadow: 0 0 10px rgba(252, 238, 10, 0.25);
+}
+
+/* Select custom arrow */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 2rem;
+}
+
+.select-wrapper::after {
+    content: '▲';
+    font-size: 0.65rem;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    color: var(--neon-cyan);
+    pointer-events: none;
+}
+
+/* Cyber Toggle Switch */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 18px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--cyber-light);
+    transition: .25s;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 10px;
+    width: 10px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--neon-cyan);
+    transition: .25s;
+}
+
+.toggle-switch input:checked + .slider {
+    background-color: rgba(255, 0, 85, 0.1);
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 8px rgba(255, 0, 85, 0.3);
+}
+
+.toggle-switch input:checked + .slider:before {
+    transform: translateX(28px);
+    background-color: var(--neon-magenta);
+}
+
+.toggle-label {
+    font-family: var(--font-mono) !important;
+    font-size: 0.78rem;
+    color: #ffffff;
+    user-select: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+}
+
+/* Tokyo Cyberpunk Buttons */
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.85rem 1.2rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition-fast);
+    text-transform: uppercase;
+    position: relative;
+    border-radius: 0px;
+}
+
+.btn-primary.cyber-button {
+    background: var(--cyber-yellow);
+    border: none;
+    color: var(--cyber-black);
+    box-shadow: 3px 3px 0px var(--neon-magenta);
+    clip-path: polygon(0 0, 95% 0, 100% 8px, 100% 100%, 5% 100%, 0 92%);
+}
+
+.btn-primary.cyber-button:hover {
+    background: #ffffff;
+    box-shadow: 3px 3px 0px var(--neon-cyan);
+    transform: translate(-1px, -1px);
+}
+
+.btn-primary.cyber-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--neon-magenta);
+}
+
+.btn-secondary.cyber-button {
+    background: transparent;
+    border: 1px solid var(--neon-magenta);
+    color: #ffffff;
+    box-shadow: 3px 3px 0px var(--neon-cyan);
+    clip-path: polygon(0 0, 95% 0, 100% 8px, 100% 100%, 5% 100%, 0 92%);
+}
+
+.btn-secondary.cyber-button:hover {
+    background: rgba(255, 0, 85, 0.15);
+    color: var(--cyber-yellow);
+    border-color: var(--cyber-yellow);
+}
+
+.btn-secondary.cyber-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--neon-cyan);
+}
+
+.btn-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.btn.loading .btn-icon {
+    animation: rotate 1.5s linear infinite;
+    color: inherit;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Results Container Dashboard */
+.results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Terminal Console (Retro Hacker Console UI) */
+.terminal-card {
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.1);
+}
+
+.terminal-card::before {
+    background: var(--neon-magenta);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 0, 85, 0.2);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.terminal-dots span {
+    width: 5px;
+    height: 5px;
+}
+
+.terminal-dots span:nth-child(1) { background-color: var(--neon-magenta); }
+.terminal-dots span:nth-child(2) { background-color: var(--cyber-yellow); }
+.terminal-dots span:nth-child(3) { background-color: var(--neon-cyan); }
+
+.terminal-title {
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem;
+    color: var(--neon-magenta);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.blink-cursor {
+    animation: blink 1s step-end infinite;
+    color: var(--neon-cyan);
+    font-weight: 700;
+}
+
+@keyframes blink {
+    from, to { color: transparent }
+    50% { color: var(--neon-cyan) }
+}
+
+.terminal-body {
+    background-color: rgba(5, 5, 8, 0.95);
+    border: 1px solid rgba(255, 0, 85, 0.15);
+    padding: 0.85rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    height: 150px;
+    overflow-y: auto;
+    color: var(--neon-cyan);
+}
+
+.log-line {
+    margin-bottom: 0.25rem;
+}
+
+.log-line.status { color: #8e95b0; }
+.log-line.status::before { content: ":: "; color: var(--cyber-yellow); }
+
+.log-line.success { color: var(--neon-green); }
+.log-line.success::before { content: "[OK] "; color: var(--neon-green); }
+
+.log-line.error { color: var(--neon-magenta); }
+.log-line.error::before { content: "[FAIL] "; color: var(--neon-magenta); }
+
+/* Results Tabs */
+.results-header-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tabs-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: var(--cyber-light);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    text-transform: uppercase;
+}
+
+.tab-btn:hover {
+    color: var(--cyber-yellow);
+    border-color: var(--cyber-yellow);
+    box-shadow: 0 0 8px var(--neon-yellow-glow);
+}
+
+.tab-btn.active {
+    color: var(--cyber-black);
+    border-color: var(--cyber-yellow);
+    background: var(--cyber-yellow);
+    box-shadow: 0 0 10px var(--neon-yellow-glow);
+}
+
+.export-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-text {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 0.4rem 0.8rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    text-transform: uppercase;
+}
+
+.btn-text:hover {
+    border-color: var(--neon-magenta);
+    color: var(--neon-magenta);
+    box-shadow: 0 0 8px var(--neon-magenta-glow);
+}
+
+/* Tab Display Switch */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Core Specs Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 600px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info-item {
+    background: var(--cyber-light);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: var(--transition-fast);
+}
+
+.info-item.highlight {
+    border-color: rgba(255, 0, 85, 0.25);
+    background: rgba(255, 0, 85, 0.03);
+}
+
+.info-item:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+.info-item.highlight:hover {
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.15);
+}
+
+.info-label {
+    font-family: var(--font-mono) !important;
+    font-size: 0.65rem;
+    color: var(--cyber-gray);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.info-value-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-value {
+    font-family: var(--font-mono) !important;
+    font-size: 0.85rem;
+    word-break: break-all;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.info-item.highlight .info-value {
+    color: var(--neon-magenta);
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(255, 0, 85, 0.2);
+}
+
+.copy-btn {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    color: var(--cyber-black);
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.copy-btn.copied {
+    background: var(--neon-green);
+    color: var(--cyber-black);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+/* Search Controls in All Fields */
+.all-fields-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+#fieldsSearch {
+    background: var(--cyber-light);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    padding: 0.65rem 0.9rem;
+    color: #ffffff;
+    font-family: var(--font-mono) !important;
+    font-size: 0.82rem;
+    width: 60%;
+    outline: none;
+}
+
+#fieldsSearch:focus {
+    border-color: var(--cyber-yellow);
+}
+
+.fields-count {
+    font-family: var(--font-mono) !important;
+    font-size: 0.72rem;
+    color: var(--neon-cyan);
+}
+
+/* Tables & Wrappers */
+.fields-table-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    background: var(--cyber-black);
+}
+
+/* Custom Scrollbar for Hacker HUD */
+.fields-table-wrapper::-webkit-scrollbar,
+.terminal-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.fields-table-wrapper::-webkit-scrollbar-track,
+.terminal-body::-webkit-scrollbar-track {
+    background: var(--cyber-black);
+}
+
+.fields-table-wrapper::-webkit-scrollbar-thumb,
+.terminal-body::-webkit-scrollbar-thumb {
+    background: var(--neon-magenta);
+}
+
+.fields-table-wrapper::-webkit-scrollbar-thumb:hover,
+.terminal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--cyber-yellow);
+}
+
+.fields-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono) !important;
+    font-size: 0.78rem;
+    text-align: left;
+}
+
+.fields-table th {
+    font-family: var(--font-mono) !important;
+    font-weight: 700;
+    background-color: var(--cyber-light);
+    color: var(--cyber-yellow);
+    font-size: 0.72rem;
+    padding: 0.75rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--neon-cyan);
+}
+
+.fields-table td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+    word-break: break-all;
+    color: #ffffff;
+}
+
+.fields-table tr:hover td {
+    background-color: rgba(0, 240, 255, 0.03);
+}
+
+.fields-key {
+    color: var(--neon-cyan);
+    font-weight: 500;
+}
+
+.fields-table tr:hover .fields-key {
+    color: var(--cyber-yellow);
+    text-shadow: 0 0 5px rgba(252, 238, 10, 0.25);
+}
+
+/* Empty State Styling inside Tabs */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: rgba(24, 26, 34, 0.4);
+    border: 1px dashed var(--neon-cyan);
+    min-height: 250px;
+}
+
+.empty-icon-wrapper {
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px solid var(--neon-cyan);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.15);
+}
+
+.empty-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.empty-state h3 {
+    font-family: var(--font-mono) !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--cyber-yellow);
+    text-transform: uppercase;
+}
+
+.empty-state p {
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem;
+    color: var(--cyber-gray);
+    max-width: 350px;
+    line-height: 1.5;
+}
+
+/* Services Analysis Bullet list styling */
+.services-list li {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.4rem;
+    background: var(--cyber-light);
+    border-left: 3px solid var(--neon-green);
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    color: #ffffff;
+}
+
+.services-list li.empty {
+    border-left-color: var(--neon-magenta);
+    background: rgba(255, 0, 85, 0.05);
+    color: var(--cyber-gray);
+}
+
+/* ==========================================
+   THEME STYLING SYSTEM
+   ========================================== */
+
+/* 1. Cyberpunk 2077 Theme (Default / Scope) */
+body.theme-cyberpunk {
+    --bg-app: #08080c;
+    --cyber-black: #08080c;
+    --cyber-dark: #101116;
+    --cyber-light: #181a22;
+    --cyber-gray: #3a3f58;
+    
+    --cyber-yellow: #fcee0a;
+    --neon-cyan: #00f0ff;
+    --neon-magenta: #ff0055;
+    --neon-green: #39ff14;
+    
+    --jade-green: #39ff14;
+    --vermilion: #ff0055;
+    --ink-gray: #8e95b0;
+    --ink-black: #ffffff;
+    
+    --text-color: #ffffff;
+    --text-muted: #8e95b0;
+    --border-radius-sm: 0px;
+    --border-radius-md: 0px;
+    --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    --card-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+    
+    --bg-image: 
+        linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        radial-gradient(circle at center, rgba(16, 17, 22, 0.4) 0%, #08080c 100%);
+    --bg-size: 30px 30px, 30px 30px, 100% 100%;
+}
+
+/* 2. Razer Chroma Theme (Dark, Matte Black & Vibrant Green) */
+body.theme-razer {
+    --bg-app: #0a0a0a; /* Dark background */
+    --cyber-black: #0f0f0f; /* Table backgrounds */
+    --cyber-dark: #121212; /* Card background */
+    --cyber-light: #1a1a1a; /* Inputs and items background */
+    --cyber-gray: #7f7f7f; /* Neutral grey labels */
+    
+    --cyber-yellow: #44d62c; /* Signature Razer Chroma Green headings */
+    --neon-cyan: #222222; /* Dark panel borders */
+    --neon-magenta: #44d62c; /* Glowing green highlights */
+    --neon-green: #44d62c; /* Green status indicator */
+    
+    --jade-green: #44d62c;
+    --vermilion: #ff3333; /* Critical warnings/errors red */
+    --ink-gray: #888888;
+    --ink-black: #ffffff; /* White text */
+    
+    --text-color: #ffffff;
+    --text-muted: #a3a3a3;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --font-mono: 'JetBrains Mono', 'Trebuchet MS', sans-serif;
+    --card-shadow: 0 0 15px rgba(68, 214, 44, 0.1);
+    
+    --bg-image: radial-gradient(circle at 50% 50%, rgba(68, 214, 44, 0.03) 0%, transparent 80%);
+    --bg-size: 100% 100%;
+}
+
+/* 3. Kyoto Classical Japan Theme (Dark Washi, Crimson & Kyoto Gold) */
+/* 3. Kyoto Classical Japan Theme (Light Parchment, Crimson & Bronze Gold) */
+body.theme-japanese {
+    --bg-app: #f4edd9; /* Light antique parchment Washi paper */
+    --cyber-black: #e9debf; /* Slightly darker parchment for tables */
+    --cyber-dark: #fbfaf5; /* Cards background */
+    --cyber-light: #f7f1e1; /* Items/inputs */
+    --cyber-gray: #6b5c43; /* Darker charcoal gold labels */
+    
+    --cyber-yellow: #8a1f11; /* Traditional Cinnabar Red headings */
+    --neon-cyan: #bfa36f; /* Elegant Bronze Gold borders */
+    --neon-magenta: #a6242b; /* Traditional Japanese Crimson */
+    --neon-green: #246a36; /* Matsu pine needle green */
+    
+    --jade-green: #246a36;
+    --vermilion: #a6242b;
+    --ink-gray: #6b5c43;
+    --ink-black: #1c1812;
+    
+    --text-color: #1c1812; /* High-contrast deep black-brown text */
+    --text-muted: #6b5c43;
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --font-mono: 'EB Garamond', 'Yu Mincho', 'MS Mincho', serif;
+    --card-shadow: 0 6px 15px rgba(107, 92, 67, 0.12);
+    
+    --bg-image: radial-gradient(circle at 10% 20%, rgba(191, 163, 111, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(166, 36, 43, 0.06) 0%, transparent 50%);
+    --bg-size: 100% 100%;
+}
+
+/* 4. Minimal Clean Theme (Sleek light UI) */
+body.theme-minimal {
+    --bg-app: #f1f5f9; /* Slate 100 light gray */
+    --cyber-black: #cbd5e1; /* Slate 300 table background border */
+    --cyber-dark: #ffffff; /* White cards */
+    --cyber-light: #f8fafc; /* Slate 50 items/inputs */
+    --cyber-gray: #64748b; /* Slate 500 labels */
+    
+    --cyber-yellow: #2563eb; /* Blue primary */
+    --neon-cyan: #e2e8f0; /* Light gray borders */
+    --neon-magenta: #3b82f6; /* Blue primary highlight */
+    --neon-green: #10b981; /* Emerald green online */
+    
+    --jade-green: #10b981;
+    --vermilion: #ef4444;
+    --ink-gray: #64748b;
+    --ink-black: #0f172a; /* Slate 900 primary text */
+    
+    --text-color: #0f172a;
+    --text-muted: #64748b;
+    --border-radius-sm: 6px;
+    --border-radius-md: 12px;
+    --font-mono: 'Inter', -apple-system, sans-serif;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    
+    --bg-image: none;
+    --bg-size: auto;
+}
+
+/* 5. Minimal Black Theme (Sleek dark high contrast UI) */
+body.theme-minimal-black {
+    --bg-app: #000000; /* Pure black background */
+    --cyber-black: #000000;
+    --cyber-dark: #0a0a0a; /* Sleek dark card background */
+    --cyber-light: #121212; /* Sleek list/input background */
+    --cyber-gray: #7f7f7f; /* Neutral gray labels */
+    
+    --cyber-yellow: #ffffff; /* White text/headers */
+    --neon-cyan: #262626; /* Dark borders */
+    --neon-magenta: #ffffff; /* White accents */
+    --neon-green: #22c55e; /* Green status indicator */
+    
+    --jade-green: #22c55e;
+    --vermilion: #ef4444;
+    --ink-gray: #737373;
+    --ink-black: #ffffff;
+    
+    --text-color: #ffffff; /* White text */
+    --text-muted: #a3a3a3;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --font-mono: 'Inter', -apple-system, sans-serif;
+    --card-shadow: none;
+    
+    --bg-image: none;
+    --bg-size: auto;
+}
+
+/* ==========================================
+   THEME STYLE RULES OVERRIDES
+   ========================================== */
+
+/* Apply Theme Variables to Body */
+body.theme-razer,
+body.theme-japanese,
+body.theme-minimal,
+body.theme-minimal-black {
+    background-color: var(--bg-app);
+    background-image: var(--bg-image);
+    background-size: var(--bg-size);
+    color: var(--text-color);
+}
+
+/* Hide scanlines and blobs for non-cyberpunk themes */
+body.theme-razer::after,
+body.theme-japanese::after,
+body.theme-minimal::after,
+body.theme-minimal-black::after {
+    display: none;
+}
+body.theme-razer .decor-blob,
+body.theme-japanese .decor-blob,
+body.theme-minimal .decor-blob,
+body.theme-minimal-black .decor-blob {
+    display: none;
+}
+
+/* Reset glitch and shadow header effects */
+body.theme-razer .app-header h1,
+body.theme-japanese .app-header h1,
+body.theme-minimal .app-header h1,
+body.theme-minimal-black .app-header h1 {
+    text-shadow: none;
+    border-left: none;
+    padding-left: 0;
+    color: var(--cyber-yellow);
+}
+body.theme-razer .app-header::after,
+body.theme-japanese .app-header::after,
+body.theme-minimal .app-header::after,
+body.theme-minimal-black .app-header::after {
+    display: none;
+}
+
+/* Logo icon styling shadow disable */
+body.theme-razer .logo-icon,
+body.theme-japanese .logo-icon,
+body.theme-minimal .logo-icon,
+body.theme-minimal-black .logo-icon,
+body.theme-razer .logo-img,
+body.theme-japanese .logo-img,
+body.theme-minimal .logo-img,
+body.theme-minimal-black .logo-img {
+    filter: none;
+}
+
+/* Reset diagonal cutout clip paths on cards */
+body.theme-razer .cyber-border,
+body.theme-japanese .cyber-border,
+body.theme-minimal .cyber-border,
+body.theme-minimal-black .cyber-border {
+    clip-path: none;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--card-shadow);
+    background-color: var(--cyber-dark);
+}
+body.theme-razer .cyber-border::before,
+body.theme-japanese .cyber-border::before,
+body.theme-minimal .cyber-border::before,
+body.theme-minimal-black .cyber-border::before {
+    display: none;
+}
+
+/* Inputs and Select forms styling overrides */
+body.theme-razer input, 
+body.theme-razer select,
+body.theme-japanese input, 
+body.theme-japanese select,
+body.theme-minimal input, 
+body.theme-minimal select,
+body.theme-minimal-black input, 
+body.theme-minimal-black select {
+    border-radius: var(--border-radius-sm);
+    color: var(--text-color) !important;
+}
+
+/* Theme & Language selector area wrapper */
+.theme-selector-area,
+.lang-selector-area {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem;
+    color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.05);
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+.theme-selector-area select,
+.lang-selector-area select {
+    background: transparent;
+    border: none;
+    color: var(--cyber-yellow);
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    padding: 0 0.5rem;
+}
+.theme-selector-area select option,
+.lang-selector-area select option {
+    background: var(--cyber-black);
+    color: #ffffff;
+}
+
+/* Chinese and Japanese themes specific details */
+body.theme-razer .cyber-border {
+    border: 1px solid #222222 !important;
+    border-top: 3px solid #44d62c !important;
+    box-shadow: 0 0 12px rgba(68, 214, 44, 0.08) !important;
+}
+body.theme-razer .theme-selector-area,
+body.theme-razer .lang-selector-area {
+    background: var(--cyber-light);
+    border: 1px solid var(--neon-cyan);
+    color: var(--text-color);
+}
+body.theme-razer .theme-selector-area select,
+body.theme-razer .lang-selector-area select {
+    color: var(--cyber-yellow);
+}
+body.theme-razer .theme-selector-area select option,
+body.theme-razer .lang-selector-area select option,
+body.theme-japanese .theme-selector-area select option,
+body.theme-japanese .lang-selector-area select option,
+body.theme-minimal .theme-selector-area select option,
+body.theme-minimal .lang-selector-area select option,
+body.theme-minimal-black .theme-selector-area select option,
+body.theme-minimal-black .lang-selector-area select option {
+    background: var(--cyber-dark);
+    color: var(--text-color);
+}
+
+body.theme-japanese .cyber-border {
+    border: 1px solid var(--neon-cyan);
+    border-top: 4px solid var(--neon-magenta);
+}
+body.theme-japanese .theme-selector-area,
+body.theme-japanese .lang-selector-area {
+    background: var(--cyber-light);
+    border: 1px solid var(--neon-cyan);
+    color: var(--text-color);
+}
+body.theme-japanese .theme-selector-area select,
+body.theme-japanese .lang-selector-area select {
+    color: var(--neon-magenta);
+}
+
+body.theme-minimal .cyber-border {
+    border: 1px solid var(--neon-cyan);
+}
+body.theme-minimal .theme-selector-area,
+body.theme-minimal .lang-selector-area {
+    background: var(--cyber-light);
+    border: 1px solid var(--neon-cyan);
+    color: var(--text-color);
+}
+body.theme-minimal .theme-selector-area select,
+body.theme-minimal .lang-selector-area select {
+    color: var(--cyber-yellow);
+}
+
+/* Minimal Black theme specific details */
+body.theme-minimal-black .cyber-border {
+    border: 1px solid var(--neon-cyan);
+}
+body.theme-minimal-black .theme-selector-area,
+body.theme-minimal-black .lang-selector-area {
+    background: var(--cyber-light);
+    border: 1px solid var(--neon-cyan);
+    color: var(--text-color);
+}
+body.theme-minimal-black .theme-selector-area select,
+body.theme-minimal-black .lang-selector-area select {
+    color: var(--cyber-yellow);
+}
+
+/* Buttons style overrides */
+body.theme-razer .cyber-button,
+body.theme-japanese .cyber-button,
+body.theme-minimal .cyber-button,
+body.theme-minimal-black .cyber-button {
+    clip-path: none !important;
+    border-radius: var(--border-radius-sm) !important;
+    box-shadow: none !important;
+}
+
+body.theme-razer .btn-primary.cyber-button {
+    background: #44d62c;
+    color: #000000;
+    border: 1px solid #44d62c;
+}
+body.theme-razer .btn-primary.cyber-button:hover {
+    background: #39b525;
+    color: #000000;
+}
+body.theme-razer .btn-secondary.cyber-button {
+    background: transparent;
+    color: #44d62c;
+    border: 1px solid #44d62c;
+}
+body.theme-razer .btn-secondary.cyber-button:hover {
+    background: rgba(68, 214, 44, 0.1);
+}
+
+body.theme-japanese .btn-primary.cyber-button {
+    background: var(--neon-magenta);
+    color: #ffffff;
+    border: 1px solid var(--neon-magenta);
+}
+body.theme-japanese .btn-primary.cyber-button:hover {
+    background: var(--cyber-yellow);
+    color: #ffffff;
+    border-color: var(--cyber-yellow);
+}
+body.theme-japanese .btn-secondary.cyber-button {
+    background: transparent;
+    color: var(--neon-magenta);
+    border: 1px solid var(--neon-magenta);
+}
+body.theme-japanese .btn-secondary.cyber-button:hover {
+    background: var(--cyber-light);
+}
+
+body.theme-minimal .btn-primary.cyber-button {
+    background: var(--cyber-yellow);
+    color: #ffffff;
+    border: none;
+}
+body.theme-minimal .btn-primary.cyber-button:hover {
+    background: #1d4ed8;
+}
+body.theme-minimal .btn-secondary.cyber-button {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+body.theme-minimal .btn-secondary.cyber-button:hover {
+    background: #f1f5f9;
+}
+
+body.theme-minimal-black .btn-primary.cyber-button {
+    background: #ffffff;
+    color: #000000 !important;
+    border: 1px solid #ffffff;
+}
+body.theme-minimal-black .btn-primary.cyber-button:hover {
+    background: #cccccc;
+    border-color: #cccccc;
+}
+body.theme-minimal-black .btn-secondary.cyber-button {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #404040;
+}
+body.theme-minimal-black .btn-secondary.cyber-button:hover {
+    background: #121212;
+    border-color: #ffffff;
+}
+
+/* General Text Overrides for Light/Standard Themes */
+body.theme-razer,
+body.theme-japanese,
+body.theme-minimal,
+body.theme-minimal-black {
+    --ink-black: var(--text-color);
+}
+body.theme-razer .info-value,
+body.theme-japanese .info-value,
+body.theme-minimal .info-value,
+body.theme-minimal-black .info-value,
+body.theme-razer .services-list li,
+body.theme-japanese .services-list li,
+body.theme-minimal .services-list li,
+body.theme-minimal-black .services-list li,
+body.theme-razer .toggle-label,
+body.theme-japanese .toggle-label,
+body.theme-minimal .toggle-label,
+body.theme-minimal-black .toggle-label,
+body.theme-razer .form-group input,
+body.theme-japanese .form-group input,
+body.theme-minimal .form-group input,
+body.theme-minimal-black .form-group input,
+body.theme-razer .form-group select,
+body.theme-japanese .form-group select,
+body.theme-minimal .form-group select,
+body.theme-minimal-black .form-group select,
+body.theme-razer .fields-table td,
+body.theme-japanese .fields-table td,
+body.theme-minimal .fields-table td,
+body.theme-minimal-black .fields-table td,
+body.theme-razer .fields-table th,
+body.theme-japanese .fields-table th,
+body.theme-minimal .fields-table th,
+body.theme-minimal-black .fields-table th,
+body.theme-razer .btn-secondary,
+body.theme-japanese .btn-secondary,
+body.theme-minimal .btn-secondary,
+body.theme-minimal-black .btn-secondary,
+body.theme-razer .nmap-report-container pre,
+body.theme-japanese .nmap-report-container pre,
+body.theme-minimal .nmap-report-container pre,
+body.theme-minimal-black .nmap-report-container pre {
+    color: var(--text-color) !important;
+}
+
+body.theme-razer .fields-key,
+body.theme-japanese .fields-key,
+body.theme-minimal .fields-key,
+body.theme-minimal-black .fields-key {
+    color: var(--cyber-yellow) !important;
+}
+body.theme-razer .fields-table tr:hover .fields-key,
+body.theme-japanese .fields-table tr:hover .fields-key,
+body.theme-minimal .fields-table tr:hover .fields-key,
+body.theme-minimal-black .fields-table tr:hover .fields-key {
+    color: var(--neon-magenta) !important;
+    text-shadow: none !important;
+}
+
+/* Terminal logs styling overrides */
+body.theme-razer .terminal-card,
+body.theme-japanese .terminal-card,
+body.theme-minimal .terminal-card,
+body.theme-minimal-black .terminal-card {
+    border: 1px solid var(--neon-cyan) !important;
+}
+body.theme-razer .terminal-body,
+body.theme-japanese .terminal-body,
+body.theme-minimal .terminal-body,
+body.theme-minimal-black .terminal-body {
+    background-color: var(--cyber-light) !important;
+    border: 1px solid var(--neon-cyan) !important;
+    color: var(--text-color) !important;
+}
+
+body.theme-razer .log-line.status,
+body.theme-japanese .log-line.status,
+body.theme-minimal .log-line.status,
+body.theme-minimal-black .log-line.status {
+    color: var(--text-muted) !important;
+}
+body.theme-razer .log-line.status::before,
+body.theme-japanese .log-line.status::before,
+body.theme-minimal .log-line.status::before,
+body.theme-minimal-black .log-line.status::before {
+    color: var(--cyber-yellow) !important;
+}
+
+body.theme-razer .log-line.success,
+body.theme-japanese .log-line.success,
+body.theme-minimal .log-line.success,
+body.theme-minimal-black .log-line.success {
+    color: var(--neon-green) !important;
+}
+body.theme-razer .log-line.success::before,
+body.theme-japanese .log-line.success::before,
+body.theme-minimal .log-line.success::before,
+body.theme-minimal-black .log-line.success::before {
+    color: var(--neon-green) !important;
+}
+
+body.theme-razer .log-line.error,
+body.theme-japanese .log-line.error,
+body.theme-minimal .log-line.error,
+body.theme-minimal-black .log-line.error {
+    color: var(--neon-magenta) !important;
+}
+body.theme-razer .log-line.error::before,
+body.theme-japanese .log-line.error::before,
+body.theme-minimal .log-line.error::before,
+body.theme-minimal-black .log-line.error::before {
+    color: var(--neon-magenta) !important;
+}
+
+body.theme-razer .fields-table-wrapper,
+body.theme-japanese .fields-table-wrapper,
+body.theme-minimal .fields-table-wrapper,
+body.theme-minimal-black .fields-table-wrapper {
+    background-color: var(--cyber-dark) !important;
+    border: 1px solid var(--neon-cyan) !important;
+}
+
+/* Tabs style overrides */
+body.theme-razer .tab-btn,
+body.theme-japanese .tab-btn,
+body.theme-minimal .tab-btn,
+body.theme-minimal-black .tab-btn {
+    border: 1px solid var(--neon-cyan) !important;
+    border-radius: var(--border-radius-sm) !important;
+    background-color: var(--cyber-light) !important;
+    color: var(--text-muted) !important;
+}
+body.theme-razer .tab-btn.active,
+body.theme-japanese .tab-btn.active,
+body.theme-minimal .tab-btn.active,
+body.theme-minimal-black .tab-btn.active {
+    background-color: var(--cyber-yellow) !important;
+    color: #ffffff !important;
+    border-color: var(--cyber-yellow) !important;
+    box-shadow: none !important;
+}
+
+/* Copy button overrides */
+body.theme-razer .copy-btn,
+body.theme-japanese .copy-btn,
+body.theme-minimal .copy-btn,
+body.theme-minimal-black .copy-btn {
+    border: 1px solid var(--neon-cyan);
+    color: var(--text-color);
+}
+body.theme-razer .copy-btn:hover,
+body.theme-japanese .copy-btn:hover,
+body.theme-minimal .copy-btn:hover,
+body.theme-minimal-black .copy-btn:hover {
+    background-color: var(--cyber-yellow);
+    color: #ffffff;
+}
+
+/* Scrollbar customization for light/dark themes */
+body.theme-razer .fields-table-wrapper::-webkit-scrollbar-thumb,
+body.theme-razer .terminal-body::-webkit-scrollbar-thumb,
+body.theme-japanese .fields-table-wrapper::-webkit-scrollbar-thumb,
+body.theme-japanese .terminal-body::-webkit-scrollbar-thumb,
+body.theme-minimal .fields-table-wrapper::-webkit-scrollbar-thumb,
+body.theme-minimal .terminal-body::-webkit-scrollbar-thumb,
+body.theme-minimal-black .fields-table-wrapper::-webkit-scrollbar-thumb,
+body.theme-minimal-black .terminal-body::-webkit-scrollbar-thumb {
+    background: var(--neon-cyan);
+}
+body.theme-razer .fields-table-wrapper::-webkit-scrollbar-track,
+body.theme-razer .terminal-body::-webkit-scrollbar-track,
+body.theme-japanese .fields-table-wrapper::-webkit-scrollbar-track,
+body.theme-japanese .terminal-body::-webkit-scrollbar-track,
+body.theme-minimal .fields-table-wrapper::-webkit-scrollbar-track,
+body.theme-minimal .terminal-body::-webkit-scrollbar-track,
+body.theme-minimal-black .terminal-body::-webkit-scrollbar-track {
+    background: var(--cyber-light);
+}
+
+/* ==========================================================================
+   Legibility & Contrast Overrides for Themes (Minimal, Japanese, Razer)
+   ========================================================================== */
+
+/* Label visibility: use dark muted grey/brown instead of light cyan/gold */
+body.theme-razer .form-group label,
+body.theme-japanese .form-group label,
+body.theme-minimal .form-group label {
+    color: var(--cyber-gray) !important;
+}
+
+/* Header Status Bar alignment to clean background and text colors */
+body.theme-razer .header-status-bar,
+body.theme-japanese .header-status-bar,
+body.theme-minimal .header-status-bar {
+    color: var(--text-color) !important;
+    background: var(--cyber-light) !important;
+    border: 1px solid var(--neon-cyan) !important;
+    box-shadow: none !important;
+}
+
+body.theme-minimal-black .header-status-bar {
+    color: #ffffff !important;
+    background: #0f0f0f !important;
+    border: 1px solid #262626 !important;
+    box-shadow: none !important;
+}
+
+/* Input borders and background colors */
+body.theme-razer input, 
+body.theme-razer select,
+body.theme-japanese input, 
+body.theme-japanese select,
+body.theme-minimal input, 
+body.theme-minimal select {
+    border: 1px solid var(--neon-cyan) !important;
+    background-color: var(--cyber-light) !important;
+}
+
+body.theme-razer #fieldsSearch,
+body.theme-japanese #fieldsSearch,
+body.theme-minimal #fieldsSearch {
+    border: 1px solid var(--neon-cyan) !important;
+    background-color: var(--cyber-light) !important;
+}
+
+/* Dropdown Arrow visibility */
+body.theme-razer .select-wrapper::after,
+body.theme-japanese .select-wrapper::after,
+body.theme-minimal .select-wrapper::after {
+    color: var(--cyber-gray) !important;
+}
+
+/* Placeholder colors */
+body.theme-japanese input::placeholder,
+body.theme-minimal input::placeholder {
+    color: #94a3b8 !important; /* Slate 400 */
+}
+body.theme-razer input::placeholder {
+    color: #555555 !important;
+}
+
+body.theme-minimal-black input::placeholder {
+    color: #525252 !important; /* Neutral 600 */
+}
+
+/* Empty state cards matching light style */
+body.theme-japanese .empty-state,
+body.theme-minimal .empty-state {
+    background: var(--cyber-light) !important;
+    border: 1px dashed var(--neon-cyan) !important;
+}
+body.theme-razer .empty-state {
+    background: var(--cyber-light) !important;
+    border: 1px dashed #44d62c !important;
+}
+
+/* Input Focus states for clean light styling */
+body.theme-japanese input:focus,
+body.theme-japanese select:focus,
+body.theme-minimal input:focus,
+body.theme-minimal select:focus {
+    background: #ffffff !important;
+    border-color: var(--cyber-yellow) !important;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.15) !important;
+}
+body.theme-razer input:focus,
+body.theme-razer select:focus {
+    background: #0b0b0b !important;
+    border-color: #44d62c !important;
+    box-shadow: 0 0 10px rgba(68, 214, 44, 0.25) !important;
+}
+
+body.theme-minimal-black input:focus,
+body.theme-minimal-black select:focus {
+    background: #000000 !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Minimal theme table headers */
+body.theme-minimal .fields-table th {
+    background-color: var(--cyber-light) !important;
+    color: var(--cyber-yellow) !important;
+    border-bottom: 2px solid var(--neon-cyan) !important;
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C-Jerome Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Grid and Blobs -->
+    <div class="cyber-grid-overlay"></div>
+    <div class="decor-blob blob-1"></div>
+    <div class="decor-blob blob-2"></div>
+    
+    <div class="app-container">
+        <!-- Traditional Calligraphy Banner Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <img src="logo.png" class="logo-img" alt="CJ Trader Logo">
+                <h1 class="glitch-text">C-Jerome Tool</h1>
+            </div>
+            <div class="header-controls">
+                <div class="theme-selector-area">
+                    <span class="theme-label" data-i18n="theme_label">STYLE:</span>
+                    <select id="themeSelect" onchange="changeTheme(this.value)">
+                        <option value="cyberpunk">Tokyo Cyberpunk 2077</option>
+                        <option value="razer">Razer Chroma // レイザー</option>
+                        <option value="japanese">Kyoto 古典</option>
+                        <option value="minimal">Minimal Clean</option>
+                        <option value="minimal-black">Minimal Black</option>
+                    </select>
+                </div>
+                <div class="lang-selector-area">
+                    <span class="lang-label">LANG:</span>
+                    <select id="langSelect" onchange="changeLanguage(this.value)">
+                        <option value="vi">Việt/Anh</option>
+                        <option value="ja">Nhật/Anh</option>
+                    </select>
+                </div>
+                <div class="header-status-bar">
+                    <span class="status-indicator online"></span>
+                    <span class="status-label" data-i18n="status_label">状態: 準備完了 // READY</span>
+                    <span class="divider">|</span>
+                    <span class="system-time" id="sysTime">00:00:00</span>
+                </div>
+            </div>
+        </header>
+               <main class="app-grid">
+            <!-- Left Side: Connection configuration form -->
+            <div class="sidebar-container">
+                <section class="card config-panel cyber-border">
+                    <div class="card-header-cyber">
+                        <h2 data-i18n="target_params">診断パラメータ // TARGET PARAMETERS</h2>
+                    </div>
+                    <form id="cameraForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-row no-wrap-row">
+                            <div class="form-group flex-3">
+                                <label for="cameraIp" data-i18n="host_label">IPアドレス / HOST</label>
+                                <input type="text" id="cameraIp" placeholder="例: 192.168.1.100" data-i18n-placeholder="ip_placeholder" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="cameraPort" data-i18n="port_label">ポート / PORT</label>
+                                <input type="number" id="cameraPort" value="80" placeholder="80" min="1" max="65535" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username" data-i18n="user_label">ユーザー名 / USER</label>
+                                <input type="text" id="username" placeholder="admin" value="admin">
+                            </div>
+                            <div class="form-group">
+                                <label for="password" data-i18n="pass_label">パスワード / PASS</label>
+                                <input type="password" id="password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="protocol" data-i18n="protocol_label">ブランドプロトコル // BRAND PROTOCOL</label>
+                                <div class="select-wrapper">
+                                    <select id="protocol">
+                                        <option value="auto" data-i18n="opt_auto">自動検出 // Auto-Detect Brand</option>
+                                        <option value="milesight">Milesight (優先)</option>
+                                        <option value="unv">Uniview (UNV LAPI)</option>
+                                        <option value="hikvision">Hikvision (ISAPI)</option>
+                                        <option value="dahua">Dahua (CGI)</option>
+                                        <option value="onvif">ONVIF Standard (SOAP)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row checkbox-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="useHttps">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label" data-i18n="secure_ssl_label">暗号化通信 // SECURE SSL (HTTPS)</span>
+                        </div>
+
+                        <div class="form-row" style="margin-top: 1rem; gap: 1rem;">
+                            <button type="submit" id="submitBtn" class="btn btn-primary cyber-button flex-1" style="flex: 1;">
+                                <span data-i18n="btn_initiate_scan">診断開始 // INITIATE SCAN</span>
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2V6M12 18V22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M2 12H6M18 12H22M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" id="portScanBtn" class="btn btn-secondary cyber-button flex-1" style="flex: 1;" onclick="handlePortScan(event)">
+                                <span data-i18n="btn_port_scan">ポートスキャン // PORT SCAN</span>
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Right Side: Unified Dashboard with 4 Tabs and Terminal logs at the bottom -->
+            <section class="results-container">
+                <!-- Results Panel with Tabs -->
+                <div class="card results-card cyber-border" id="resultsCard">
+                    <div class="results-header-tabs">
+                        <div class="tabs-buttons">
+                            <button class="tab-btn active" id="btnTabCoreSpecs" onclick="switchTab('coreSpecs')" title="Core Specs // Thông số cơ bản // 基本仕様">
+                                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="9" x2="15" y2="9"></line>
+                                    <line x1="9" y1="13" x2="15" y2="13"></line>
+                                    <line x1="9" y1="17" x2="15" y2="17"></line>
+                                </svg>
+                            </button>
+                            <button class="tab-btn" id="btnTabAllFields" onclick="switchTab('allFields')" title="All Attributes // Tất cả thuộc tính // 全属性">
+                                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button class="tab-btn" id="btnTabSmtpServer" onclick="switchTab('smtpServer')" title="SMTP Server // Máy chủ SMTP // SMTP サーバー">
+                                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </button>
+                            <button class="tab-btn" id="btnTabStreamServers" onclick="switchTab('streamServers')" title="Stream Servers // Máy chủ truyền phát // 配信サーバー">
+                                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 7l-7 5 7 5V7z"></path>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                </svg>
+                            </button>
+                            <button class="tab-btn" id="btnTabSftpServer" onclick="switchTab('sftpServer')" title="SFTP Server // Máy chủ SFTP // SFTP サーバー">
+                                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="export-actions" id="exportActions" style="display: none;">
+                            <button onclick="exportResult('json')" class="btn-text">JSON</button>
+                            <button onclick="exportResult('text')" class="btn-text">TXT</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Core Specifications & Port scan combined -->
+                    <div id="tabCoreSpecs" class="tab-content active">
+                        <!-- Empty State inside tab -->
+                        <div class="empty-state cyber-border" id="emptyState">
+                            <div class="empty-icon-wrapper">
+                                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 2 12 22Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="empty_state_h3">診断機: 待機中 // SYSTEM OFFLINE</h3>
+                            <p data-i18n="empty_state_p">カメラのIPアドレス、ユーザー名、パスワードを入力し、診断を開始してください。</p>
+                        </div>
+
+                        <!-- Core Specs Content (Initially hidden) -->
+                        <div id="coreSpecsContent" style="display: none;">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="lbl_brand">ブランド / BRAND</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resBrand">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resBrand', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="lbl_model">モデル / MODEL</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resModel">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resModel', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+
+                                <div class="info-item highlight">
+                                    <span class="info-label" data-i18n="lbl_uid">一意識別子 / UID</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resUid">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resUid', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+
+                                <div class="info-item highlight">
+                                    <span class="info-label" data-i18n="lbl_sn">シリアル番号 / SERIAL NUMBER</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resSerialNumber">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resSerialNumber', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+
+                                <div class="info-item highlight">
+                                    <span class="info-label" data-i18n="lbl_mac">MACアドレス / MAC ADDRESS</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resMac">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resMac', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="lbl_firmware">ファームウェア / FIRMWARE</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resFirmware">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resFirmware', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+
+                                <div class="info-item highlight">
+                                    <span class="info-label" data-i18n="lbl_open_ports">開放ポート / OPEN PORTS</span>
+                                    <div class="info-value-container">
+                                        <span class="info-value" id="resOpenPorts">-</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('resOpenPorts', this)" data-i18n="copy_btn_text">コピー</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Diagnostics Content -->
+                            <div class="diagnostics-content" id="diagnosticsContent" style="margin-top: 1.5rem; border-top: 1px solid var(--neon-cyan); padding-top: 1.5rem;">
+                                <div class="ports-list-container">
+                                    <h3 style="font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--neon-magenta);" data-i18n="ports_status_title">開放ポート確認 // Open Ports Status</h3>
+                                    <div class="fields-table-wrapper">
+                                        <table class="fields-table">
+                                            <thead>
+                                                <tr>
+                                                    <th data-i18n="th_port">ポート // PORT</th>
+                                                    <th data-i18n="th_description">説明 // SERVICE DESCRIPTION</th>
+                                                    <th data-i18n="th_status">状態 // STATUS</th>
+                                                    <th data-i18n="th_cipher">暗号化 // CIPHER & TLS</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="portsTableBody">
+                                                <!-- Populated dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="services-analysis-container" style="margin-top: 1.5rem;">
+                                    <h3 style="font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--neon-magenta);" data-i18n="services_analysis_title">有効化サービス分析 // Enabled Services & API Capabilities</h3>
+                                    <ul class="services-list" id="servicesList" style="list-style-type: none; padding-left: 0;">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+
+                                <!-- Nmap-style Console Report -->
+                                <div class="nmap-report-container" style="margin-top: 1.5rem;" id="nmapReportArea">
+                                    <h3 style="font-size: 0.85rem; margin-bottom: 0.75rem; color: var(--neon-magenta);" data-i18n="nmap_report_title">Nmap方式 報告 // Nmap-style Scan Report</h3>
+                                    <pre class="terminal-body" id="nmapOutput" style="height: 180px; font-family: var(--font-mono); font-size: 0.8rem; overflow-y: auto; white-space: pre-wrap; word-break: break-all; border-radius: var(--border-radius-sm);"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: All Response Fields -->
+                    <div id="tabAllFields" class="tab-content">
+                        <div class="all-fields-controls">
+                            <input type="text" id="fieldsSearch" placeholder="パラメータでフィルタ (例: mac, model, ip)..." data-i18n-placeholder="fields_search_placeholder" oninput="filterFieldsTable()">
+                            <span class="fields-count" id="fieldsCount" data-i18n="fields_count_default">検出パラメータ: 0</span>
+                        </div>
+                        <div class="fields-table-wrapper">
+                            <table class="fields-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_parameter_key">パラメータ名 // PARAMETER KEY</th>
+                                        <th data-i18n="th_value">値 // VALUE</th>
+                                        <th data-i18n="th_actions">操作 // ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fieldsTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: SMTP Server -->
+                    <div id="tabSmtpServer" class="tab-content">
+                        <div class="tab-panel-header" style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--neon-cyan); padding-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                                <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem; margin-bottom: 0;">
+                                    <label for="smtpPort" style="white-space: nowrap; margin-bottom: 0;">SMTP PORT:</label>
+                                    <input type="number" id="smtpPort" value="1025" style="width: 100px; padding: 0.4rem 0.6rem;" min="1" max="65535">
+                                </div>
+                                <div class="form-row checkbox-row" style="margin: 0; display: flex; align-items: center; gap: 0.75rem;">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="smtpToggle" onchange="handleSmtpToggle(this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-indicator" id="smtpStatusIndicator"></span>
+                                    <span class="toggle-label" id="smtpStatusText" data-i18n="status_offline">無効 // OFFLINE</span>
+                                </div>
+                            </div>
+                            <button onclick="clearSmtpMails()" class="btn-text" style="font-size: 0.75rem; padding: 0.4rem 0.8rem; border: 1px solid var(--neon-magenta); color: var(--neon-magenta);" data-i18n="btn_clear_mails">全削除 / CLEAR MAILS</button>
+                        </div>
+                        
+                        <div class="fields-table-wrapper" style="max-height: 400px;">
+                            <table class="fields-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;" data-i18n="th_time">時間 // TIME</th>
+                                        <th style="width: 20%;" data-i18n="th_from">差出人 // FROM</th>
+                                        <th style="width: 20%;" data-i18n="th_to">宛先 // TO</th>
+                                        <th style="width: 20%;" data-i18n="th_subject">件名 // SUBJECT</th>
+                                        <th style="width: 25%;" data-i18n="th_smtp_cipher">暗号化 // CIPHER</th>
+                                        <th style="width: 25%;" data-i18n="th_content">本文 // CONTENT</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="smtpMailsTableBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--ink-gray);" data-i18n="smtp_placeholder_row">メール của camera sẽ hiển thị ở đây // Waiting for incoming emails...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Stream Servers (RTMP/RTMPS) -->
+                    <div id="tabStreamServers" class="tab-content">
+                        <div class="tab-panel-header" style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--neon-cyan); padding-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                                <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem; margin-bottom: 0;">
+                                    <label for="rtmpPort" style="white-space: nowrap; margin-bottom: 0;">RTMP PORT:</label>
+                                    <input type="number" id="rtmpPort" value="1935" style="width: 90px; padding: 0.4rem 0.6rem;" min="1" max="65535">
+                                </div>
+                                <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem; margin-bottom: 0;">
+                                    <label for="rtmpsPort" style="white-space: nowrap; margin-bottom: 0;">RTMPS PORT:</label>
+                                    <input type="number" id="rtmpsPort" value="1936" style="width: 90px; padding: 0.4rem 0.6rem;" min="1" max="65535">
+                                </div>
+                                <div class="form-row checkbox-row" style="margin: 0; display: flex; align-items: center; gap: 0.75rem;">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="rtmpToggle" onchange="handleRtmpToggle(this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-indicator" id="rtmpStatusIndicator"></span>
+                                    <span class="toggle-label" id="rtmpStatusText" data-i18n="status_offline">無効 // OFFLINE</span>
+                                </div>
+                            </div>
+                            <button onclick="clearRtmpStreams()" class="btn-text" style="font-size: 0.75rem; padding: 0.4rem 0.8rem; border: 1px solid var(--neon-magenta); color: var(--neon-magenta);" data-i18n="btn_clear_history">履歴クリア / CLEAR HISTORY</button>
+                        </div>
+                        
+                        <div class="fields-table-wrapper" style="max-height: 400px;">
+                            <table class="fields-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;" data-i18n="th_start_time">開始時間 // TIME</th>
+                                        <th style="width: 10%;" data-i18n="th_type">種類 // TYPE</th>
+                                        <th style="width: 25%;" data-i18n="th_client">送信元アドレス // CLIENT</th>
+                                        <th style="width: 25%;" data-i18n="th_stream_cipher">暗号化 // CIPHER</th>
+                                        <th style="width: 15%;" data-i18n="th_data">受信量 // DATA</th>
+                                        <th style="width: 10%;" data-i18n="th_stream_status">状態 // STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rtmpStreamsTableBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--ink-gray);" data-i18n="stream_placeholder_row">Chưa có thiết bị phát sóng // Waiting for active stream connections...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 5: SFTP Server -->
+                    <div id="tabSftpServer" class="tab-content">
+                        <div class="tab-panel-header" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 1rem; border-bottom: 1px solid var(--neon-cyan); padding-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; width: 100%;">
+                                <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                                    <div class="form-row checkbox-row" style="margin: 0; display: flex; align-items: center; gap: 0.75rem;">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="sftpToggle" onchange="handleSftpToggle(this)">
+                                            <span class="slider"></span>
+                                        </label>
+                                        <span class="status-indicator" id="sftpStatusIndicator"></span>
+                                        <span class="toggle-label" id="sftpStatusText" data-i18n="status_offline">無効 // OFFLINE</span>
+                                    </div>
+                                </div>
+                                <span style="font-size: 0.75rem; color: var(--cyber-gray); text-transform: uppercase;">SFTP SERVER CONTROL</span>
+                            </div>
+                            
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap; width: 100%;">
+                                <div class="form-group" style="flex: 1; min-width: 80px;">
+                                    <label for="sftpPort">PORT:</label>
+                                    <input type="number" id="sftpPort" value="2222" style="padding: 0.4rem 0.6rem;" min="1" max="65535">
+                                </div>
+                                <div class="form-group" style="flex: 1.5; min-width: 120px;">
+                                    <label for="sftpUser">USER:</label>
+                                    <input type="text" id="sftpUser" value="admin" style="padding: 0.4rem 0.6rem;">
+                                </div>
+                                <div class="form-group" style="flex: 2; min-width: 150px;">
+                                    <label for="sftpPass">PASS:</label>
+                                    <input type="password" id="sftpPass" value="psitest135" style="padding: 0.4rem 0.6rem;">
+                                </div>
+                                <div class="form-group" style="flex: 3; min-width: 200px;">
+                                    <label for="sftpDir">STORAGE DIR:</label>
+                                    <input type="text" id="sftpDir" value="Check SFTP/received" style="padding: 0.4rem 0.6rem;">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="fields-table-wrapper" style="max-height: 400px;">
+                            <table class="fields-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50%;" data-i18n="th_file_name">Tên tệp // FILE NAME</th>
+                                        <th style="width: 20%;" data-i18n="th_file_size">Kích thước // SIZE</th>
+                                        <th style="width: 30%;" data-i18n="th_upload_time">Thời gian // UPLOAD TIME</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sftpUploadsTableBody">
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: var(--ink-gray);" data-i18n="sftp_placeholder_row">Đang chờ tệp tin từ camera... // Waiting for incoming files...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log / Status Terminal -->
+                <div class="card terminal-card cyber-border" id="terminalCard">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="terminal-title" data-i18n="terminal_title">診断ログ // SYSTEM DIAGNOSTIC LOGS</span>
+                        <span class="blink-cursor">_</span>
+                    </div>
+                    <div class="terminal-body" id="terminalLogs">
+                        <!-- Logs go here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
